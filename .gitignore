@@ -1,0 +1,64 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/.next-dev/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# generated Vertex export (from npm run export:vertex-training)
+data/humanizer_train_v2.jsonl
+data/humanizer_validation_v2.jsonl
+data/humanizer_train_v3.jsonl
+data/humanizer_validation_v3.jsonl
+data/humanizer_train_v4.jsonl
+data/humanizer_validation_v4.jsonl
+
+# generated Wikipedia fine-tune pairs (from npm run build:wikipedia-training)
+data/wikipedia_training_pairs.jsonl
+data/training_data_full.jsonl
+
+# python
+__pycache__/
+*.pyc
+
+# duplicate Wikipedia exports at the repo root (canonical copies live in data/)
+/wikipedia_750.jsonl
+/wikipedia_750.xlsx
