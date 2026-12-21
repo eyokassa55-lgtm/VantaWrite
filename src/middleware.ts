@@ -4,11 +4,9 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server
 import { PRODUCTION_APP_URL, isLegacyAppHost } from "@/lib/app-url";
 import {
   clerkAllowedRedirectOrigins,
-  clerkDemoHost,
   clerkPublishableKey,
   clerkSignInUrl,
   clerkSignUpUrl,
-  isClerkDemo,
   isClerkEnabled,
 } from "@/lib/auth-config";
 
@@ -72,17 +70,6 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
   }
 
   const host = req.headers.get("host");
-  if (isClerkDemo && host !== clerkDemoHost) {
-    if (req.method === "GET" || req.method === "HEAD") {
-      const target = req.nextUrl.clone();
-      target.host = clerkDemoHost;
-      target.protocol = "https:";
-      return NextResponse.redirect(target);
-    }
-    return new NextResponse("This test deployment is only available on its Vercel domain.", {
-      status: 403,
-    });
-  }
   if (isLegacyAppHost(host)) {
     const destination = new URL(
       `${PRODUCTION_APP_URL}${req.nextUrl.pathname}${req.nextUrl.search}`,

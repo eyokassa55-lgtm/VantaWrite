@@ -31,18 +31,12 @@ const appOrigin = configuredOrigin();
 export const isClerkDevelopmentKey = publishableKey.startsWith("pk_test_");
 export const isClerkProductionKey = publishableKey.startsWith("pk_live_");
 
-// The default Vercel domain hosts the demo until a custom domain is connected.
-export const clerkDemoHost = "vantawrite-rpnk.vercel.app";
-const demoOrigin = `https://${clerkDemoHost}`;
-export const isClerkDemo = isVercelProduction && isClerkDevelopmentKey &&
-  (!process.env.NEXT_PUBLIC_AUTH_HOST || process.env.NEXT_PUBLIC_AUTH_HOST === clerkDemoHost);
-
 // Clerk validates the live domain. A missing optional app URL should not
 // disable a production build with a valid live key.
 export const isClerkEnabled =
   (isClerkDevelopmentKey || isClerkProductionKey) &&
   !publishableKey.includes("placeholder") &&
-  (!isVercelProduction || !isClerkDevelopmentKey || isClerkDemo) &&
+  (!isVercelProduction || isClerkProductionKey) &&
   !(isClerkProductionKey && process.env.NODE_ENV === "development");
 
 export const clerkPublishableKey = publishableKey;
@@ -66,7 +60,7 @@ export const clerkAfterSignUpUrl = publicPath(
 
 const defaultOrigins = ["https://www.vantawrite.com", "https://vantawrite.com"];
 
-export const clerkAllowedRedirectOrigins = isClerkDemo ? [demoOrigin] : [
+export const clerkAllowedRedirectOrigins = isVercelProduction ? defaultOrigins : [
   ...(appOrigin && !defaultOrigins.includes(appOrigin) ? [appOrigin] : defaultOrigins),
   ...(isClerkDevelopmentKey && !isVercelProduction
     ? ["http://localhost:3000", "http://localhost:3001", "http://127.0.0.1:3276"]
