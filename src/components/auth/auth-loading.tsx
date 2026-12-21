@@ -1,5 +1,5 @@
 import { LoaderCircle, RefreshCw } from "lucide-react";
-import { ROUTES } from "@/lib/constants";
+import { APP_NAME, ROUTES } from "@/lib/constants";
 
 export function AuthLoading({
   failed = false,
@@ -17,13 +17,13 @@ export function AuthLoading({
           className="mx-auto mb-4 text-primary motion-safe:animate-spin"
         />
       )}
-      <p className="text-xl font-semibold">
+      <h1 className="text-xl font-semibold">
         {failed
           ? "Couldn’t load " + form
           : signup
-            ? "Create your account"
-            : "Welcome back"}
-      </p>
+            ? `Sign up for ${APP_NAME}`
+            : `Sign in to ${APP_NAME}`}
+      </h1>
       <p role="status" className="mt-2 text-sm text-muted">
         {failed
           ? "Check your connection and try again."

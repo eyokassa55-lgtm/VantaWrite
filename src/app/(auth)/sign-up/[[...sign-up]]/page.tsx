@@ -44,7 +44,6 @@ export default async function SignUpPage({ params }: Props) {
       {isStart && (
         <div className="mb-5 text-center">
           <JsonLd data={buildWebPageJsonLd(PAGE_SEO.signUp.path, PAGE_SEO.signUp.title, PAGE_SEO.signUp.description)} />
-          <h1 className="text-2xl font-bold">Sign up for VantaWriter</h1>
           <p className="mt-2 text-sm text-muted">Start with 300 free credits per month. Compare a draft with its rewrite and review each change before you share it.</p>
           <Link href="/pricing" className="text-sm text-primary underline">Compare plans</Link>
         </div>

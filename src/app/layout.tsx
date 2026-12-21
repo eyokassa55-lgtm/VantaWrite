@@ -107,6 +107,10 @@ export default function RootLayout({
       >
         {isClerkEnabled ? (
           <ClerkProvider
+            localization={{
+              signIn: { start: { title: `Sign in to ${APP_NAME}` } },
+              signUp: { start: { title: `Sign up for ${APP_NAME}` } },
+            }}
             appearance={clerkAppearance}
             publishableKey={clerkPublishableKey}
             signInUrl={clerkSignInUrl}
