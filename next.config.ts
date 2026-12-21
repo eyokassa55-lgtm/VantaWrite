@@ -6,6 +6,11 @@ const indexRobots = [{ key: "X-Robots-Tag", value: "index, follow" }];
 const noindexRobots = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 
 const nextConfig: NextConfig = {
+  // Bake the deployment target into both server and browser bundles.
+  env: {
+    NEXT_PUBLIC_AUTH_STAGE: process.env.VERCEL_ENV ?? process.env.NEXT_PUBLIC_VERCEL_ENV ?? "local",
+    NEXT_PUBLIC_AUTH_HOST: process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "",
+  },
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
