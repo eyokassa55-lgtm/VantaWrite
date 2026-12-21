@@ -86,10 +86,10 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "any" },
-      { url: "/icon.png", type: "image/png" },
+      { url: "/icon.png?v=vw1", type: "image/png", sizes: "512x512" },
+      { url: "/vantawrite.svg", type: "image/svg+xml", sizes: "any" },
     ],
-    apple: [{ url: "/apple-icon.png" }],
+    apple: [{ url: "/apple-icon.png?v=vw1", sizes: "180x180" }],
   },
 };
 
