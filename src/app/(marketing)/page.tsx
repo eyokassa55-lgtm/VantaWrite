@@ -34,7 +34,7 @@ export default function HomePage() {
           <h2>
             Slash the filler. <em>Keep your voice.</em>
           </h2>
-          <p>Take control of the rewrite in three steps.</p>
+          <p>Learn how to make AI text sound human in three steps. <a className="underline" href="/about">About VantaWriter</a></p>
           <div>
             {[
               [
@@ -74,7 +74,7 @@ export default function HomePage() {
         <FaqSection />
         <section className="closing">
           <div>
-            <span>VANTAWRITE · AUTHENTIC HUMAN WRITING</span>
+            <span>VANTAWRITER · AUTHENTIC HUMAN WRITING</span>
             <h2>
               Stop sounding
               <br />

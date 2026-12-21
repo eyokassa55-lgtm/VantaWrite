@@ -7,7 +7,6 @@ import { JsonLd } from "@/components/seo/json-ld";
 import {
   PAGE_SEO,
   buildFaqPageJsonLd,
-  buildWebPageJsonLd,
   pageMetadata,
 } from "@/lib/seo";
 
@@ -20,13 +19,6 @@ export const metadata = pageMetadata(
 export default function FaqPage() {
   return (
     <>
-      <JsonLd
-        data={buildWebPageJsonLd(
-          PAGE_SEO.faq.path,
-          PAGE_SEO.faq.title,
-          PAGE_SEO.faq.description,
-        )}
-      />
       <JsonLd data={buildFaqPageJsonLd()} />
       <AnnouncementBar />
       <Navbar />

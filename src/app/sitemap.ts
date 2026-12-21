@@ -1,59 +1,17 @@
 import type { MetadataRoute } from "next";
-
 import { getAbsoluteUrl } from "@/lib/app-url";
-import { SITE_LAST_MODIFIED } from "@/lib/seo";
+import { articles } from "@/lib/articles";
+import { isClerkEnabled } from "@/lib/auth-config";
+import { PUBLIC_PAGES, ROUTES } from "@/lib/constants";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const lastModified = SITE_LAST_MODIFIED;
-
+  if (process.env.VERCEL_ENV === "preview") return [];
   return [
-    {
-      url: getAbsoluteUrl("/"),
-      lastModified,
-      changeFrequency: "daily",
-      priority: 1,
-    },
-    {
-      url: getAbsoluteUrl("/pricing"),
-      lastModified,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: getAbsoluteUrl("/faq"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.8,
-    },
-    {
-      url: getAbsoluteUrl("/contact"),
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.5,
-    },
-    {
-      url: getAbsoluteUrl("/privacy"),
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: getAbsoluteUrl("/terms"),
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: getAbsoluteUrl("/acceptable-use"),
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.3,
-    },
-    {
-      url: getAbsoluteUrl("/refunds"),
-      lastModified,
-      changeFrequency: "yearly",
-      priority: 0.4,
-    },
+    ...PUBLIC_PAGES.filter(page => page.href !== ROUTES.signUp || isClerkEnabled)
+      .map(page => ({ url: getAbsoluteUrl(page.href) })),
+    ...articles.map(post => ({
+      url: getAbsoluteUrl(`/blog/${post.slug}`),
+      lastModified: post.published,
+    })),
   ];
 }

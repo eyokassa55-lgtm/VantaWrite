@@ -75,7 +75,7 @@ export function PromoOfferBanner() {
           </h2>
 
           <p className="mt-4 max-w-xl text-sm leading-6 text-white/70 sm:text-[15px] sm:leading-7">
-            Join thousands of writers using VantaWrite to revise AI-assisted
+            Use VantaWriter to revise AI-assisted
             drafts. Save on annual plans while this celebration offer lasts.
           </p>
         </div>

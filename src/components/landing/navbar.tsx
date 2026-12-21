@@ -49,12 +49,12 @@ export function Navbar() {
         <div className="flex h-16 min-w-0 items-center justify-between gap-3">
           <BrandLogo priority />
 
-          <div className="hidden ml-auto mr-10 items-center gap-8 md:flex">
+          <div className="hidden ml-auto mr-6 items-center gap-5 lg:flex">
             {NAV_ITEMS.map((link) => {
               const isActive = link.match(pathname);
               return (
                 <Link
-                  key={link.href}
+                  prefetch={false} key={link.href}
                   href={link.href}
                   className={navLinkClass(isActive)}
                   aria-current={isActive ? "page" : undefined}
@@ -64,13 +64,13 @@ export function Navbar() {
               );
             })}
           </div>
-          <div className="hidden md:flex gap-7 items-center">
+          <div className="hidden lg:flex gap-7 items-center">
             <DesktopAuthButtons />
           </div>
 
           <button
             type="button"
-            className="inline-flex items-center justify-center rounded-lg p-2 text-foreground md:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="inline-flex items-center justify-center rounded-lg p-2 text-foreground lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-expanded={mobileOpen}
             aria-controls="mobile-menu"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
@@ -87,7 +87,7 @@ export function Navbar() {
         <div
           id="mobile-menu"
           className={cn(
-            "overflow-hidden transition-all duration-300 md:hidden",
+            "overflow-hidden transition-all duration-300 lg:hidden",
             mobileOpen ? "max-h-[80dvh] overflow-y-auto pb-4" : "hidden",
           )}
         >
@@ -96,7 +96,7 @@ export function Navbar() {
               const isActive = link.match(pathname);
               return (
                 <Link
-                  key={link.href}
+                  prefetch={false} key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
                   className={cn(

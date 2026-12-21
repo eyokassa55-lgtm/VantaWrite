@@ -31,7 +31,7 @@
   --color-mint: var(--mint);
   --color-mint-dark: var(--mint-dark);
   --font-sans: var(--dm);
-  --font-mono: var(--font-geist-mono);
+  --font-mono: ui-monospace, monospace;
   --font-display: var(--playfair);
 }
 
@@ -610,6 +610,16 @@ main em,
 }
 .studio {
   padding: 1px 0 109px;
+}
+.editor-placeholder {
+  height: 678px;
+  padding: 32px;
+}
+@media (max-width: 850px) {
+  .editor-placeholder { height: 600px; }
+}
+@media (max-width: 720px) {
+  .editor-placeholder { height: 1093px; }
 }
 .modes,
 .options,
@@ -1855,5 +1865,12 @@ main em,
   }
   .changes-toggle {
     padding: 3px 6px;
+  }
+}
+
+@supports (content-visibility: auto) {
+  .guide, #writing-guides, #faq, .closing, .foot {
+    content-visibility: auto;
+    contain-intrinsic-block-size: auto 560px;
   }
 }

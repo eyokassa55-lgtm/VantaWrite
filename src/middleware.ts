@@ -4,7 +4,6 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from "next/server
 import { PRODUCTION_APP_URL, isLegacyAppHost } from "@/lib/app-url";
 import {
   clerkAllowedRedirectOrigins,
-  clerkPublishableKey,
   clerkSignInUrl,
   clerkSignUpUrl,
   isClerkEnabled,
@@ -12,31 +11,6 @@ import {
 
 const isProtectedRoute = createRouteMatcher(["/dashboard(.*)"]);
 const isWebhookRoute = createRouteMatcher(["/api/webhooks(.*)"]);
-const isIndexableRoute = createRouteMatcher([
-  "/",
-  "/pricing(.*)",
-  "/faq(.*)",
-  "/contact(.*)",
-  "/privacy(.*)",
-  "/terms(.*)",
-  "/acceptable-use(.*)",
-  "/refunds(.*)",
-]);
-
-function isKnownCrawler(req: NextRequest): boolean {
-  const ua = req.headers.get("user-agent") ?? "";
-  return /Googlebot|Google-InspectionTool|Storebot-Google|AdsBot-Google|Bingbot|bingbot|Slurp|DuckDuckBot|Baiduspider|Yandex(Bot|Images)|facebookexternalhit|Twitterbot|LinkedInBot|Applebot|Pingdom|Lighthouse|Chrome-Lighthouse|GPTBot|ClaudeBot|Bytespider|SemrushBot|AhrefsBot/i.test(
-    ua,
-  );
-}
-
-function withRobotsTag(req: NextRequest, response: NextResponse) {
-  if (isIndexableRoute(req)) {
-    response.headers.set("X-Robots-Tag", "index, follow");
-  }
-  return response;
-}
-
 const clerkHandler = clerkMiddleware(
   async (auth, req) => {
     if (isWebhookRoute(req)) return;
@@ -57,12 +31,6 @@ const clerkHandler = clerkMiddleware(
   },
 );
 
-function shouldRunClerk(req: NextRequest): boolean {
-  if (!isClerkEnabled || !clerkPublishableKey.startsWith("pk_")) return false;
-  if (isKnownCrawler(req) && !isProtectedRoute(req)) return false;
-  return true;
-}
-
 export default function middleware(req: NextRequest, event: NextFetchEvent) {
   // Polar/Clerk webhooks must never hit Clerk auth or host redirects.
   if (isWebhookRoute(req)) {
@@ -77,8 +45,8 @@ export default function middleware(req: NextRequest, event: NextFetchEvent) {
     return NextResponse.redirect(destination, 308);
   }
 
-  if (!shouldRunClerk(req)) {
-    return withRobotsTag(req, NextResponse.next());
+  if (!isClerkEnabled) {
+    return NextResponse.next();
   }
 
   // Browsers need clerkMiddleware on /, /sign-up, and /sign-in so the session

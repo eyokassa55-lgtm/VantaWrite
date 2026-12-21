@@ -4,10 +4,7 @@ import { getAbsoluteUrl, getAppUrl } from "@/lib/app-url";
 import { APP_DESCRIPTION, APP_LOGO_SRC, APP_NAME, SUPPORT_EMAIL } from "@/lib/constants";
 import { FAQ_ITEMS } from "@/lib/landing-data";
 
-export const SEO_TITLE = `${APP_NAME} — AI-assisted writing revision`;
-
-/** Fresh lastmod for sitemap and JSON-LD. Update when public pages change. */
-export const SITE_LAST_MODIFIED = new Date("2026-10-31T08:00:00.000Z");
+export const SEO_TITLE = `${APP_NAME} | AI Humanizer – Humanize AI Text Online`;
 
 const indexableRobots = {
   index: true,
@@ -32,46 +29,56 @@ export const PAGE_SEO = {
     title: SEO_TITLE,
     description: APP_DESCRIPTION,
   },
+  about: {
+    path: "/about",
+    title: "About Us",
+    description: "Learn how VantaWriter helps writers revise AI drafts, compare edits and decide which changes fit their voice.",
+  },
+  blog: {
+    path: "/blog",
+    title: "Writing Blog and Editing Guides",
+    description: "Explore worked examples of how to humanize AI text, cut filler, choose a tone and check the meaning of a rewrite.",
+  },
   pricing: {
     path: "/pricing",
-    title: "Pricing — Plans and credits",
+    title: "AI Humanizer Pricing and Plans",
     description:
-      "VantaWrite pricing: Free at 300 credits per month, then Basic, Pro, or Ultra subscriptions. Polar is the merchant of record for paid checkout. Cancel anytime through Polar.",
+      "VantaWriter pricing: Free at 300 credits per month, then Basic, Pro, or Ultra subscriptions. Polar is the merchant of record for paid checkout. Cancel anytime through Polar.",
   },
   contact: {
     path: "/contact",
     title: "Contact Us",
-    description: `Contact the VantaWrite team at ${SUPPORT_EMAIL} for support, billing questions, or partnership inquiries.`,
+    description: `Contact the VantaWriter team at ${SUPPORT_EMAIL} for support, billing questions, or partnership inquiries.`,
   },
   faq: {
     path: "/faq",
-    title: "FAQ — Frequently Asked Questions",
+    title: "AI Humanizer FAQ",
     description:
-      "Answers about VantaWrite: how the AI humanizer works, credits and pricing, quality and results, privacy, and support.",
+      "Answers about VantaWriter: how the AI humanizer works, credits and pricing, quality and results, privacy, and support.",
   },
   privacy: {
-    path: "/privacy",
+    path: "/privacy-policy",
     title: "Privacy Policy",
     description:
-      "How VantaWrite collects, uses, and stores account and writing data, and the role of processors including Clerk, Neon, Polar, and AI providers.",
+      "How VantaWriter collects, uses, and stores account and writing data, and the role of processors including Clerk, Neon, Polar, and AI providers.",
   },
   terms: {
     path: "/terms",
     title: "Terms of Service",
     description:
-      "Terms for using VantaWrite, including accounts, credits, Polar checkout, automatic renewal, and acceptable use.",
+      "Terms for using VantaWriter, including accounts, credits, Polar checkout, automatic renewal, and acceptable use.",
   },
   refunds: {
     path: "/refunds",
     title: "Refunds and Cancellation",
     description:
-      "How VantaWrite subscriptions renew, how to cancel through Polar, and when refunds may be available.",
+      "How VantaWriter subscriptions renew, how to cancel through Polar, and when refunds may be available.",
   },
   acceptableUse: {
-    path: "/acceptable-use",
-    title: "Acceptable Use Policy",
+    path: "/responsible-use",
+    title: "Responsible Use Policy",
     description:
-      "Rules for using VantaWrite. The product is a writing revision tool and must not be used to cheat or to circumvent other services.",
+      "Rules for using VantaWriter. The product is a writing revision tool and must not be used to cheat or to circumvent other services.",
   },
   signIn: {
     path: "/sign-in",
@@ -107,7 +114,7 @@ export function pageMetadata(
   description: string,
   options?: { index?: boolean; absoluteTitle?: boolean },
 ): Metadata {
-  const index = options?.index ?? true;
+  const index = process.env.VERCEL_ENV !== "preview" && (options?.index ?? true);
   const ogTitle = options?.absoluteTitle ? title : `${title} | ${APP_NAME}`;
   const url = getAbsoluteUrl(path);
   const images = socialImages(ogTitle);
@@ -179,7 +186,6 @@ export function buildOrganizationAndWebsiteJsonLd() {
         description: APP_DESCRIPTION,
         publisher: { "@id": `${url}/#organization` },
         inLanguage: "en-US",
-        dateModified: SITE_LAST_MODIFIED.toISOString(),
       },
     ],
   };
@@ -201,14 +207,13 @@ export function buildHomeJsonLd() {
         description: APP_DESCRIPTION,
         url,
         offers: {
-          "@type": "AggregateOffer",
-          lowPrice: "0",
-          highPrice: "39.99",
+          "@type": "Offer",
+          name: "Free plan",
+          price: 0,
           priceCurrency: "USD",
-          offerCount: "4",
+          url: getAbsoluteUrl("/pricing"),
         },
         publisher: { "@id": `${url}/#organization` },
-        dateModified: SITE_LAST_MODIFIED.toISOString(),
       },
       {
         "@type": "WebPage",
@@ -219,37 +224,18 @@ export function buildHomeJsonLd() {
         inLanguage: "en-US",
         isPartOf: { "@id": `${url}/#website` },
         about: { "@id": `${url}/#app` },
-        primaryImageOfPage: getAbsoluteUrl("/opengraph-image"),
-        dateModified: SITE_LAST_MODIFIED.toISOString(),
-        breadcrumb: { "@id": `${url}/#breadcrumb` },
-      },
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${url}/#breadcrumb`,
-        itemListElement: [
-          {
-            "@type": "ListItem",
-            position: 1,
-            name: APP_NAME,
-            item: url,
-          },
-        ],
+        primaryImageOfPage: { "@type": "ImageObject", url: getAbsoluteUrl("/opengraph-image") },
       },
     ],
   };
 }
 
 export function buildFaqPageJsonLd() {
-  const url = getAppUrl();
-  const pageUrl = getAbsoluteUrl(PAGE_SEO.faq.path);
+  const page = PAGE_SEO.faq;
 
   return {
-    "@context": "https://schema.org",
+    ...buildWebPageJsonLd(page.path, page.title, page.description),
     "@type": "FAQPage",
-    "@id": `${pageUrl}#faq`,
-    url: pageUrl,
-    inLanguage: "en-US",
-    isPartOf: { "@id": `${url}/#website` },
     mainEntity: FAQ_ITEMS.map((item) => ({
       "@type": "Question",
       name: item.question,
@@ -274,7 +260,6 @@ export function buildWebPageJsonLd(path: string, title: string, description: str
     description,
     inLanguage: "en-US",
     isPartOf: { "@id": `${url}/#website` },
-    dateModified: SITE_LAST_MODIFIED.toISOString(),
     breadcrumb: {
       "@type": "BreadcrumbList",
       itemListElement: [
@@ -284,9 +269,10 @@ export function buildWebPageJsonLd(path: string, title: string, description: str
           name: APP_NAME,
           item: url,
         },
+        ...(path.startsWith("/blog/") ? [{ "@type": "ListItem", position: 2, name: "Blog", item: getAbsoluteUrl("/blog") }] : []),
         {
           "@type": "ListItem",
-          position: 2,
+          position: path.startsWith("/blog/") ? 3 : 2,
           name: title,
           item: pageUrl,
         },

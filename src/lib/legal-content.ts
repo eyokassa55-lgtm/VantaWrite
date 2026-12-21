@@ -32,12 +32,12 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
     title: "Privacy Policy",
     lastUpdated: LAST_UPDATED,
     intro:
-      "This Privacy Policy explains what VantaWrite collects, how it is used, and the choices you have. It describes the current product. It is not a promise that we never store text, and it is not a claim that we process card payments ourselves.",
+      "This Privacy Policy explains what VantaWriter collects, how it is used, and the choices you have. It describes the current product. It is not a promise that we never store text, and it is not a claim that we process card payments ourselves.",
     sections: [
       {
         title: "1. Who we are",
         content:
-          "VantaWrite (“we”, “us”, or “our”) operates an AI-assisted writing and revision service at https://www.vantawrite.com. By using VantaWrite, you agree to this policy. If you do not agree, do not use the service.",
+          "VantaWriter (“we”, “us”, or “our”) operates an AI-assisted writing and revision service at https://www.vantawrite.com. By using VantaWriter, you agree to this policy. If you do not agree, do not use the service.",
       },
       {
         title: "2. Information we collect",
@@ -46,7 +46,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
           {
             title: "Account information",
             content:
-              "When you create an account, Clerk (our authentication provider) handles sign-in. We may store an identifier, email address, and name associated with your account so we can provide the service. VantaWrite does not store your password.",
+              "When you create an account, Clerk (our authentication provider) handles sign-in. We may store an identifier, email address, and name associated with your account so we can provide the service. VantaWriter does not store your password.",
           },
           {
             title: "Writing you submit",
@@ -61,7 +61,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
           {
             title: "Payment information",
             content:
-              "Paid checkout is handled by Polar, which acts as merchant of record and reseller. Polar and its payment processors collect payment details. VantaWrite does not collect, store, or process card numbers.",
+              "Paid checkout is handled by Polar, which acts as merchant of record and reseller. Polar and its payment processors collect payment details. VantaWriter does not collect, store, or process card numbers.",
           },
         ],
       },
@@ -84,7 +84,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         title: "5. Processors and sharing",
         content:
-          "We share information with service providers who help us operate VantaWrite, only as needed for that purpose. Current processors include:",
+          "We share information with service providers who help us operate VantaWriter, only as needed for that purpose. Current processors include:",
         bullets: [
           "Clerk — account authentication",
           "Neon — application database",
@@ -96,7 +96,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         title: "6. Cookies",
         content:
-          "The VantaWrite site uses cookies or similar storage that are needed for the website and signed-in sessions (including Clerk). Polar’s checkout and Customer Portal use Polar’s own cookies on Polar’s domain. We do not currently run a separate advertising or analytics cookie program on vantawrite.com.",
+          "The VantaWriter site uses cookies or similar storage that are needed for the website and signed-in sessions (including Clerk). Polar’s checkout and Customer Portal use Polar’s own cookies on Polar’s domain. We do not currently run a separate advertising or analytics cookie program on vantawrite.com.",
       },
       {
         title: "7. Data security",
@@ -106,12 +106,12 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         title: "8. Your rights and choices",
         content:
-          `Depending on your location, you may have rights to access, correct, delete, or export personal data we hold, or to object to certain processing. To make a request, email ${SUPPORT_EMAIL}. You can also close your VantaWrite account by emailing ${SUPPORT_EMAIL}. Polar holds billing records for paid orders as merchant of record.`,
+          `Depending on your location, you may have rights to access, correct, delete, or export personal data we hold, or to object to certain processing. To make a request, email ${SUPPORT_EMAIL}. You can also close your VantaWriter account by emailing ${SUPPORT_EMAIL}. Polar holds billing records for paid orders as merchant of record.`,
       },
       {
         title: "9. Children",
         content:
-          "VantaWrite is not directed to children under 16, and we do not knowingly collect personal information from children under 16.",
+          "VantaWriter is not directed to children under 16, and we do not knowingly collect personal information from children under 16.",
       },
       {
         title: "10. Contact",
@@ -125,23 +125,23 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
     title: "Terms of Service",
     lastUpdated: LAST_UPDATED,
     subtitle:
-      "Please read these terms before using VantaWrite. By using the service, you agree to them.",
+      "Please read these terms before using VantaWriter. By using the service, you agree to them.",
     intro:
-      "These Terms of Service govern your use of VantaWrite, including the free plan, paid subscriptions, and credit top-ups. They describe the current product and Polar’s role in paid checkout.",
+      "These Terms of Service govern your use of VantaWriter, including the free plan, paid subscriptions, and credit top-ups. They describe the current product and Polar’s role in paid checkout.",
     footerNote:
-      "VantaWrite is a writing revision tool. Do not use it to cheat, to submit work dishonestly, or to circumvent another service’s rules or detectors. You are responsible for how you use the output.",
-    footerLinkLabel: "Read the Acceptable Use Policy",
-    footerLinkHref: "/acceptable-use",
+      "VantaWriter is a writing revision tool. Do not use it to cheat, to submit work dishonestly, or to circumvent another service’s rules or detectors. You are responsible for how you use the output.",
+    footerLinkLabel: "Read the Responsible Use Policy",
+    footerLinkHref: "/responsible-use",
     sections: [
       {
         title: "1. Acceptance",
         content:
-          "By accessing or using VantaWrite, you agree to these Terms, the Privacy Policy, the Acceptable Use Policy, and the Refunds and Cancellation Policy. If you do not agree, do not use the service.",
+          "By accessing or using VantaWriter, you agree to these Terms, the Privacy Policy, the Responsible Use Policy, and the Refunds and Cancellation Policy. If you do not agree, do not use the service.",
       },
       {
         title: "2. The service",
         content:
-          "VantaWrite provides AI-assisted rewriting so drafts can read more clearly and naturally while aiming to preserve meaning. Current features include:",
+          "VantaWriter provides AI-assisted rewriting so drafts can read more clearly and naturally while aiming to preserve meaning. Current features include:",
         bullets: [
           "A web editor for pasting text and receiving a rewrite",
           "Word-based credits (1 word pasted = 1 credit) and plan request limits",
@@ -150,7 +150,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         title: "3. What the service is not",
         content:
-          "VantaWrite does not guarantee AI-detector results, undetectable writing, search rankings, academic grades, or publication. It does not currently offer a public API, a detector, or a dedicated writing-history browser in the dashboard. Dashboard users can see recent credit activity.",
+          "VantaWriter does not guarantee AI-detector results, undetectable writing, search rankings, academic grades, or publication. It does not currently offer a public API, a detector, or a dedicated writing-history browser in the dashboard. Dashboard users can see recent credit activity.",
       },
       {
         title: "4. Accounts",
@@ -165,7 +165,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         title: "5. Acceptable use",
         content:
-          "You must follow the Acceptable Use Policy. You agree not to use VantaWrite to violate law, infringe others’ rights, cheat, evade another service’s rules, attack our systems, or resell access without permission.",
+          "You must follow the Responsible Use Policy. You agree not to use VantaWriter to violate law, infringe others’ rights, cheat, evade another service’s rules, attack our systems, or resell access without permission.",
       },
       {
         title: "6. Credits, plans, and pricing",
@@ -181,7 +181,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         title: "7. Polar checkout and automatic renewal",
         content:
-          "Polar Software, Inc. (“Polar”) is the merchant of record and reseller for paid VantaWrite products. When you buy a subscription or top-up, you purchase from Polar. Polar processes payment, invoices, applicable sales tax, and refunds. VantaWrite does not collect or store your card details and does not process card payments.",
+          "Polar Software, Inc. (“Polar”) is the merchant of record and reseller for paid VantaWriter products. When you buy a subscription or top-up, you purchase from Polar. Polar processes payment, invoices, applicable sales tax, and refunds. VantaWriter does not collect or store your card details and does not process card payments.",
         bullets: [
           "Monthly subscriptions renew automatically every month until cancelled",
           "Annual subscriptions renew automatically every year until cancelled",
@@ -197,7 +197,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         title: "9. Intellectual property and output",
         content:
-          "VantaWrite and its branding, software, and original site content are owned by VantaWrite or its licensors. Subject to these terms, you retain rights in text you submit. You grant us a license to process that text so we can provide the rewrite. You are responsible for the output you use.",
+          "VantaWriter and its branding, software, and original site content are owned by VantaWriter or its licensors. Subject to these terms, you retain rights in text you submit. You grant us a license to process that text so we can provide the rewrite. You are responsible for the output you use.",
       },
       {
         title: "10. Disclaimer of warranties",
@@ -213,7 +213,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         title: "11. Limitation of liability",
         content:
-          "To the maximum extent permitted by law, VantaWrite is not liable for indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the service.",
+          "To the maximum extent permitted by law, VantaWriter is not liable for indirect, incidental, special, consequential, or punitive damages arising from your use of or inability to use the service.",
       },
       {
         title: "12. Changes",
@@ -223,7 +223,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         title: "13. Termination",
         content:
-          "We may suspend or terminate access if you breach these terms or the Acceptable Use Policy, or if we must do so for security or legal reasons.",
+          "We may suspend or terminate access if you breach these terms or the Responsible Use Policy, or if we must do so for security or legal reasons.",
       },
       {
         title: "14. Contact",
@@ -237,7 +237,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
     title: "Refunds and Cancellation Policy",
     lastUpdated: LAST_UPDATED,
     intro:
-      "This policy explains prices, renewal, how to cancel, and when refunds may be available. Polar is the merchant of record for paid VantaWrite purchases. Your statutory consumer rights are not affected.",
+      "This policy explains prices, renewal, how to cancel, and when refunds may be available. Polar is the merchant of record for paid VantaWriter purchases. Your statutory consumer rights are not affected.",
     footerNote:
       "Paid checkout, invoices, sales tax, and refund payouts are handled by Polar, not by a card form on vantawrite.com.",
     footerLinkLabel: "View pricing",
@@ -261,7 +261,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         title: "3. How to cancel",
         content:
-          `Cancel in Polar’s Customer Portal using the manage-subscription or portal link in Polar’s purchase, receipt, and billing emails. You can also email ${SUPPORT_EMAIL} and ask us to help with cancellation. The VantaWrite dashboard does not currently include a cancel button.`,
+          `Cancel in Polar’s Customer Portal using the manage-subscription or portal link in Polar’s purchase, receipt, and billing emails. You can also email ${SUPPORT_EMAIL} and ask us to help with cancellation. The VantaWriter dashboard does not currently include a cancel button.`,
         bullets: [
           "Cancellation stops future renewals",
           "You keep access until the end of the paid period already billed",
@@ -282,7 +282,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         title: "5. Polar’s role",
         content:
-          "Polar resells VantaWrite paid products. Polar processes the payment, appears as merchant on the charge where applicable, handles invoices and sales tax, and processes refunds. VantaWrite does not process card payments. Polar may also issue a refund in its own discretion under Polar’s policies.",
+          "Polar resells VantaWriter paid products. Polar processes the payment, appears as merchant on the charge where applicable, handles invoices and sales tax, and processes refunds. VantaWriter does not process card payments. Polar may also issue a refund in its own discretion under Polar’s policies.",
       },
       {
         title: "6. Contact",
@@ -293,19 +293,19 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
   },
   "acceptable-use": {
     slug: "acceptable-use",
-    title: "Acceptable Use Policy",
+    title: "Responsible Use Policy",
     lastUpdated: LAST_UPDATED,
     intro:
-      "This Acceptable Use Policy explains what is and is not allowed when using VantaWrite. It keeps the service aligned with honest writing work and with Polar’s rules for products they resell.",
+      "This Responsible Use Policy explains what is and is not allowed when using VantaWriter. It keeps the service aligned with honest writing work and with Polar’s rules for products they resell.",
     sections: [
       {
         title: "1. Purpose",
         content:
-          "VantaWrite helps people revise writing for clarity, tone, and readability. It is not a tool for cheating, detector evasion, or circumventing another service’s terms.",
+          "VantaWriter helps people revise writing for clarity, tone, and readability. It is not a tool for cheating, detector evasion, or circumventing another service’s terms.",
       },
       {
         title: "2. Allowed uses",
-        content: "You may use VantaWrite to:",
+        content: "You may use VantaWriter to:",
         bullets: [
           "Rewrite your own drafts so they read more clearly and naturally",
           "Edit AI-assisted text you are allowed to work with",
@@ -315,13 +315,13 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       },
       {
         title: "3. Prohibited uses",
-        content: "You may not use VantaWrite to:",
+        content: "You may not use VantaWriter to:",
         bullets: [
           "Cheat, submit work dishonestly, or violate academic, workplace, or publisher integrity rules",
           "Circumvent another service’s rules, paywalls, detectors, or terms of use",
           "Create or distribute illegal, harmful, or fraudulent content",
           "Harass, threaten, or exploit others",
-          "Attempt unauthorized access, scraping, or disruption of VantaWrite",
+          "Attempt unauthorized access, scraping, or disruption of VantaWriter",
           "Share account credentials or resell access without permission",
           "Bypass usage limits, payment, or security controls",
         ],
@@ -329,7 +329,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       {
         title: "4. Content responsibility",
         content:
-          "You are responsible for the text you submit and how you use the output. Review results before publishing, submitting, or sharing them. VantaWrite does not guarantee detector results or that output will be accepted by any third party.",
+          "You are responsible for the text you submit and how you use the output. Review results before publishing, submitting, or sharing them. VantaWriter does not guarantee detector results or that output will be accepted by any third party.",
       },
       {
         title: "5. Enforcement",
@@ -338,7 +338,7 @@ export const LEGAL_PAGES: Record<string, LegalPage> = {
       },
       {
         title: "6. Reporting",
-        content: `If you believe someone is misusing VantaWrite, contact ${SUPPORT_EMAIL} with details.`,
+        content: `If you believe someone is misusing VantaWriter, contact ${SUPPORT_EMAIL} with details.`,
         email: SUPPORT_EMAIL,
       },
     ],

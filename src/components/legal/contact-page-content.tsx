@@ -9,7 +9,7 @@ import { CONTACT_FAQS } from "@/lib/legal-content";
 import { ROUTES, SUPPORT_EMAIL } from "@/lib/constants";
 
 export function ContactPageContent() {
-  const mailHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("VantaWrite support")}`;
+  const mailHref = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent("VantaWriter support")}`;
 
   return (
     <div className="bg-background pb-20 pt-8 sm:pb-28 sm:pt-10">
@@ -36,7 +36,7 @@ export function ContactPageContent() {
             Contact Us
           </h1>
           <p className="mt-5 text-base leading-relaxed text-muted sm:text-lg">
-            Email the VantaWrite team at{" "}
+            Email the VantaWriter team at{" "}
             <a
               href={mailHref}
               className="font-medium text-primary underline-offset-2 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm"

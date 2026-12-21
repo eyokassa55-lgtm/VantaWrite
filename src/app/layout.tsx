@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { ClerkProvider } from "@clerk/nextjs";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { GeistMono } from "geist/font/mono";
+
 import localFont from "next/font/local";
 
 import { SyncDbUser } from "@/components/auth/sync-db-user";
@@ -103,7 +103,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="overflow-x-clip">
       <body
-        className={`${sans.variable} ${GeistMono.variable} ${display.variable} font-sans antialiased min-h-screen`}
+        className={`${sans.variable} ${display.variable} font-sans antialiased min-h-screen`}
       >
         {isClerkEnabled ? (
           <ClerkProvider

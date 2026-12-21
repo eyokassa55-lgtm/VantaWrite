@@ -1,9 +1,12 @@
 import { ROUTES, SUPPORT_EMAIL } from "@/lib/constants";
 
 export const NAV_LINKS = [
+  { label: "AI Humanizer", href: ROUTES.humanizer },
   { label: "Pricing", href: ROUTES.pricing },
   { label: "FAQ", href: ROUTES.faq },
-  { label: "Contact", href: ROUTES.contact },
+  { label: "Blog", href: ROUTES.blog },
+  { label: "About Us", href: ROUTES.about },
+  { label: "Contact Us", href: ROUTES.contact },
 ] as const;
 
 export const HERO_FEATURES = [
@@ -17,7 +20,6 @@ export const TRUST_MARKERS = [
   "Typical short drafts return in seconds",
 ] as const;
 
-export const TRUSTED_WRITERS_COUNT = "1,389,694";
 
 export const FEATURES = [
   {
@@ -29,7 +31,7 @@ export const FEATURES = [
   {
     title: "Same topic, same facts",
     description:
-      "Humanize uses the full English Wikipedia for matching topics (about 95% of drafts). Only when nothing related fits does it use the tuned model.",
+      "Review the rewrite against your original draft, especially names, dates and claims.",
     icon: "palette",
   },
   {
@@ -85,7 +87,7 @@ export const AUDIENCE_USE_CASES = [
   {
     title: "Students and researchers",
     description:
-      "Turn stiff AI outlines into clearer drafts you can edit, cite, and finish in your own voice. VantaWrite is a revision aid, not a way to submit work dishonestly.",
+      "Turn stiff AI outlines into clearer drafts you can edit, cite, and finish in your own voice. VantaWriter is a revision aid, not a way to submit work dishonestly.",
   },
   {
     title: "Creators and marketers",
@@ -110,7 +112,7 @@ export const HOW_IT_WORKS = [
     step: "02",
     title: "Click Humanize",
     description:
-      "VantaWrite looks up your topic on the full English Wikipedia. If no related article fits, it falls back to the tuned rewrite model.",
+      "Choose a writing style, then run Humanize to revise your draft.",
   },
   {
     step: "03",
@@ -129,7 +131,7 @@ export const TRUST_PANELS = [
   },
   {
     title: "Billing",
-    body: "Paid plans are billed by Polar, the merchant of record and reseller for VantaWrite checkout. Subscriptions renew automatically until cancelled. VantaWrite does not collect or store your card details.",
+    body: "Paid plans are billed by Polar, the merchant of record and reseller for VantaWriter checkout. Subscriptions renew automatically until cancelled. VantaWriter does not collect or store your card details.",
     href: ROUTES.refunds,
     linkLabel: "Refunds and cancellation",
   },
@@ -174,7 +176,7 @@ const SHARED_REWRITE = "Natural rewrite that keeps your meaning";
 export const PRICING_PLANS: PricingPlan[] = [
   {
     name: "Free",
-    description: "Try VantaWrite at no cost for light personal use.",
+    description: "Try VantaWriter at no cost for light personal use.",
     isFree: true,
     monthlyPrice: 0,
     yearlyPrice: 0,
@@ -202,12 +204,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     features: [
       "8,000 words / mo",
       "Up to 600 words per request",
-      "1 free rehumanization per text",
-      "Basic Humanization Engine",
-      "Bypass all AI detectors (incl. Turnitin & GPTZero)",
-      "Error free rewriting",
       "Default humanization preset",
-      "All languages supported",
       "Customer support",
     ],
     cta: "Get Started",
@@ -226,15 +223,8 @@ export const PRICING_PLANS: PricingPlan[] = [
     features: [
       "40,000 words / mo",
       "Up to 2,000 words per request",
-      "2 free rehumanizations per text",
-      "Faster processing",
-      "Advanced Humanization Engine",
-      "Bypass all AI detectors (incl. Turnitin & GPTZero)",
-      "Error free rewriting",
       "All core humanization presets",
-      "All languages supported",
       "Priority email support",
-      "New features added for free",
     ],
     cta: "Go Pro",
     href: "/sign-up",
@@ -251,16 +241,7 @@ export const PRICING_PLANS: PricingPlan[] = [
     features: [
       "90,000 words / mo",
       "Up to 3,000 words per request",
-      "3 free rehumanizations per text",
-      "Priority processing",
-      "Advanced Humanization Engine",
-      "Bypass all AI detectors (incl. Turnitin & GPTZero)",
-      "Error free rewriting",
       "All core humanization presets",
-      "All languages supported",
-      "API access for integrations",
-      "Team support",
-      "Dedicated support & onboarding",
     ],
     cta: "Go Ultra",
     href: "/sign-up",
@@ -299,9 +280,9 @@ export const CREDIT_TOPUPS = [
 
 export const FAQ_LANDING_ITEMS = [
   {
-    question: "Why is VantaWrite different from other writing tools?",
+    question: "Why is VantaWriter different from other writing tools?",
     answer:
-      "VantaWrite focuses on revising drafts for clearer, more natural language while aiming to preserve your meaning. You paste text, run Humanize, review the result, and keep editing in your own voice. It is a revision aid—not a detector bypass or cheating service.",
+      "VantaWriter focuses on revising drafts for clearer, more natural language while aiming to preserve your meaning. You paste text, run Humanize, review the result, and keep editing in your own voice. It is a revision aid—not a detector bypass or cheating service.",
   },
   {
     question: "Is my content secure?",
@@ -330,19 +311,19 @@ export const FAQ_PAGE_SECTIONS: readonly FaqSection[] = [
     title: "Getting Started",
     items: [
       {
-        question: "What is VantaWrite?",
+        question: "What is VantaWriter?",
         answer:
-          "VantaWrite is an AI-powered text humanizer that rewrites drafts into clearer, more natural writing. Our humanizer helps you polish AI-assisted content while preserving the original meaning and intent—you review every result before you publish or submit.",
+          "VantaWriter is an AI-powered text humanizer that rewrites drafts into clearer, more natural writing. Our humanizer helps you polish AI-assisted content while preserving the original meaning and intent—you review every result before you publish or submit.",
       },
       {
         question: "How does the humanizer work?",
         answer:
-          "Paste your draft into the editor and run Humanize. VantaWrite analyzes sentence structure, word choice, and flow, then rewrites the text for a more natural voice. You can adjust tone and readability presets—such as Standard, Academic, or Conversational—to match how you actually write.",
+          "Paste your draft into the editor and run Humanize. VantaWriter analyzes sentence structure, word choice, and flow, then rewrites the text for a more natural voice. Choose a style such as Academic, Professional, or Friendly, then compare the result with the original.",
       },
       {
-        question: "Is VantaWrite free to use?",
+        question: "Is VantaWriter free to use?",
         answer:
-          "Yes. VantaWrite offers a free plan with 300 credits per month (300 words) and no credit card required. When you need more capacity, you can upgrade to Basic, Pro, or Ultra—or purchase a one-time credit top-up.",
+          "Yes. VantaWriter offers a free plan with 300 credits per month (300 words) and no credit card required. When you need more capacity, you can upgrade to Basic, Pro, or Ultra—or purchase a one-time credit top-up.",
       },
     ],
   },
@@ -372,17 +353,17 @@ export const FAQ_PAGE_SECTIONS: readonly FaqSection[] = [
       {
         question: "Will the humanized text maintain the original meaning?",
         answer:
-          "Yes. VantaWrite is designed to preserve your core message, facts, and intent while improving clarity and natural flow. You should always review the output—especially for citations, names, and numbers—before publishing or submitting.",
+          "Yes. VantaWriter is designed to preserve your core message, facts, and intent while improving clarity and natural flow. You should always review the output—especially for citations, names, and numbers—before publishing or submitting.",
       },
       {
         question: "What if I'm not happy with the humanized result?",
         answer:
-          "Try humanizing again with a different tone or readability setting. Each preset produces a distinct style. You can also edit the result directly in the editor. If you still need help getting the right voice, contact our support team.",
+          "Try humanizing again with a different writing style. Each preset produces a distinct style. You can also edit the result directly in the editor. If you still need help getting the right voice, contact our support team.",
       },
       {
         question: "What do users receive?",
         answer:
-          "A rewritten draft aimed at clearer, more natural language while keeping your meaning. Results vary with the input length and style. VantaWrite does not provide detector certificates, guaranteed scores from third-party tools, or promises about how other services will classify your text.",
+          "A rewritten draft aimed at clearer, more natural language while keeping your meaning. Results vary with the input length and style. VantaWriter does not provide detector certificates, guaranteed scores from third-party tools, or promises about how other services will classify your text.",
       },
     ],
   },
@@ -409,81 +390,6 @@ export const FAQ_PAGE_SECTIONS: readonly FaqSection[] = [
 ] as const;
 
 export const FAQ_ITEMS = FAQ_PAGE_SECTIONS.flatMap((section) => section.items);
-
-export type FieldNotesTestimonial = {
-  quoteBefore: string;
-  quoteHighlight: string;
-  quoteAfter: string;
-  name: string;
-  role: string;
-  avatarSrc: string;
-};
-
-export const FIELD_NOTES_TESTIMONIALS: FieldNotesTestimonial[] = [
-  {
-    quoteBefore:
-      "I paste ChatGPT first drafts into VantaWrite before client review. Saves me an hour of ",
-    quoteHighlight: "line-by-line cleanup",
-    quoteAfter: " every week.",
-    name: "Maya Chen",
-    role: "Freelance copywriter, Austin",
-    avatarSrc: "/testimonials/maya-chen.jpg",
-  },
-  {
-    quoteBefore:
-      "Our newsletter team runs every AI-assisted paragraph through VantaWrite. Readers stopped asking if a bot wrote it—",
-    quoteHighlight: "that's the win",
-    quoteAfter: ".",
-    name: "James Okonkwo",
-    role: "Content lead, remote SaaS startup",
-    avatarSrc: "/testimonials/james-okonkwo.jpg",
-  },
-  {
-    quoteBefore:
-      "I don't ban AI in my comp class. I require a VantaWrite pass and a reflection note. Students learn ",
-    quoteHighlight: "when the prose still sounds off",
-    quoteAfter: ".",
-    name: "Dr. Elena Ruiz",
-    role: "Adjunct English, community college (Portland)",
-    avatarSrc: "/testimonials/elena-ruiz.jpg",
-  },
-  {
-    quoteBefore:
-      "Legal memos need to sound like us, not a template. VantaWrite keeps the citations intact and ",
-    quoteHighlight: "pulls out the robot phrasing",
-    quoteAfter: ".",
-    name: "Priya Nair",
-    role: "Paralegal, midsize firm (Chicago)",
-    avatarSrc: "/testimonials/priya-nair.jpg",
-  },
-  {
-    quoteBefore:
-      "Product descriptions from our catalog AI were fine structurally, dead on the page. VantaWrite gives them ",
-    quoteHighlight: "actual shelf voice",
-    quoteAfter: " without rewriting from scratch.",
-    name: "Tomás Reyes",
-    role: "E-commerce ops, DTC skincare brand",
-    avatarSrc: "/testimonials/tomas-reyes.jpg",
-  },
-  {
-    quoteBefore:
-      "Conference abstracts have tight word limits. VantaWrite tightens AI bloat and ",
-    quoteHighlight: "reads like I wrote it at midnight",
-    quoteAfter: "—which I did, with help.",
-    name: "Dr. Amira Hassan",
-    role: "Postdoc, computational biology",
-    avatarSrc: "/testimonials/amira-hassan.jpg",
-  },
-  {
-    quoteBefore:
-      "High-school debate club kids use AI outlines—fair enough. I show them VantaWrite as a rewrite step so arguments stay theirs but ",
-    quoteHighlight: "language isn't wooden",
-    quoteAfter: " on the flow sheet.",
-    name: "Rob Vukovich",
-    role: "History teacher, South Bend charter school",
-    avatarSrc: "/testimonials/rob-vukovich.jpg",
-  },
-];
 
 export const TONE_MODES = [
   { id: "standard", label: "Standard", icon: "brain" },

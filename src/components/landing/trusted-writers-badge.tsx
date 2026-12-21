@@ -1,6 +1,5 @@
 import { Star } from "lucide-react";
 
-import { TRUSTED_WRITERS_COUNT } from "@/lib/landing-data";
 import { cn } from "@/lib/utils";
 
 type TrustedWritersBadgeProps = {
@@ -16,13 +15,7 @@ export function TrustedWritersBadge({ className }: TrustedWritersBadgeProps) {
       )}
     >
       <Star className="h-4 w-4 shrink-0" strokeWidth={1.75} aria-hidden />
-      <p>
-        Trusted by{" "}
-        <span className="font-semibold underline decoration-primary/45 underline-offset-[3px]">
-          {TRUSTED_WRITERS_COUNT}
-        </span>{" "}
-        writers worldwide
-      </p>
+      <p>Free plan available</p>
     </div>
   );
 }

@@ -114,8 +114,7 @@ export function AudienceSection() {
               Seven tools. <em>Side by side.</em>
             </h2>
             <p>
-              Select a detector to explore its sample results. Scores vary by
-              draft.
+              Illustrative data only. These fictional scores demonstrate how to read a comparison and do not measure VantaWriter performance.
             </p>
           </div>
           <div
@@ -178,7 +177,6 @@ export function AudienceSection() {
                     </strong>
                     <span className={styles.logo}>
                       <Image
-                        unoptimized
                         src={sample.iconSrc}
                         alt=""
                         width={30}
@@ -196,7 +194,6 @@ export function AudienceSection() {
           <div className={styles.details} aria-live="polite" aria-atomic="true">
             <h3>
               <Image
-                unoptimized
                 src={tool.iconSrc}
                 width={26}
                 height={26}
@@ -206,7 +203,7 @@ export function AudienceSection() {
             </h3>
             <dl>
               <div>
-                <dt>Drafts tested</dt>
+                <dt>Example drafts</dt>
                 <dd>{tool.draftsTested.toLocaleString("en-US")}</dd>
               </div>
               <div>

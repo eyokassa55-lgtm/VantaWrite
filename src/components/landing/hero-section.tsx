@@ -3,7 +3,6 @@ import { ArrowRight, Globe, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { DETECTOR_MARKS } from "@/lib/detector-marks";
-import { TRUSTED_WRITERS_COUNT } from "@/lib/landing-data";
 const tools = [0, 2, 3, 7, 1, 10, 8, 5].map((i) => DETECTOR_MARKS[i]);
 export function HeroSection() {
   return (
@@ -14,19 +13,13 @@ export function HeroSection() {
             <span className="kicker">AI Text Humanizer</span>
             <span>
               <Globe size={14} />
-              <b>
-                {(
-                  Number(TRUSTED_WRITERS_COUNT.replaceAll(",", "")) / 1000000
-                ).toFixed(2)}
-                M+
-              </b>{" "}
-              users
+              Free plan
             </span>
           </div>
           <h1>
-            Humanize AI text
+            Humanize AI text{" "}
             <em>
-              without losing
+              without losing{" "}
               <br />
               <span>
                 your voice.
@@ -47,14 +40,14 @@ export function HeroSection() {
             </em>
           </h1>
           <p>
-            Paste your AI draft and choose a tone. VantaWrite makes the wording
+            Paste your AI draft and choose a tone. VantaWriter makes the wording
             more natural while keeping your meaning.
           </p>
           <div className="hero-links">
             <Link className="primary-action" href="#humanizer">
               Humanize my text <ArrowRight size={16} />
             </Link>
-            <Link href="/pricing">
+            <Link prefetch={false} href="/pricing">
               <span>See pricing</span>
               <ChevronRight size={16} />
             </Link>
@@ -66,7 +59,7 @@ export function HeroSection() {
             <div>
               {[...tools, ...tools].map(({ src, name }, i) => (
                 <span key={i} aria-hidden={i >= tools.length}>
-                  <Image unoptimized width={22} height={22} src={src} alt="" />
+                  <Image width={22} height={22} src={src} alt="" />
                   {name}
                 </span>
               ))}

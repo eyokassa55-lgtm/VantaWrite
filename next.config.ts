@@ -2,7 +2,6 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 import type { NextConfig } from "next";
 import path from "path";
 
-const indexRobots = [{ key: "X-Robots-Tag", value: "index, follow" }];
 const noindexRobots = [{ key: "X-Robots-Tag", value: "noindex, nofollow" }];
 
 const nextConfig: NextConfig = {
@@ -43,6 +42,9 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   async redirects() {
     return [
+      { source: "/privacy", destination: "/privacy-policy", permanent: true },
+      { source: "/acceptable-use", destination: "/responsible-use", permanent: true },
+      { source: "/ai-humanizer", destination: "/#humanizer", permanent: true },
       {
         source: "/login",
         destination: "/sign-in",
@@ -66,29 +68,13 @@ const nextConfig: NextConfig = {
     ];
   },
   async headers() {
+    const privatePaths = ["/dashboard/:path*", "/sign-in/:path*", "/sign-up/:path+", "/api/:path*"];
     return [
-      { source: "/", headers: indexRobots },
-      { source: "/pricing", headers: indexRobots },
-      { source: "/pricing/:path*", headers: indexRobots },
-      { source: "/faq", headers: indexRobots },
-      { source: "/faq/:path*", headers: indexRobots },
-      { source: "/contact", headers: indexRobots },
-      { source: "/contact/:path*", headers: indexRobots },
-      { source: "/privacy", headers: indexRobots },
-      { source: "/privacy/:path*", headers: indexRobots },
-      { source: "/terms", headers: indexRobots },
-      { source: "/terms/:path*", headers: indexRobots },
-      { source: "/acceptable-use", headers: indexRobots },
-      { source: "/acceptable-use/:path*", headers: indexRobots },
-      { source: "/refunds", headers: indexRobots },
-      { source: "/refunds/:path*", headers: indexRobots },
-      { source: "/dashboard", headers: noindexRobots },
-      { source: "/dashboard/:path*", headers: noindexRobots },
-      { source: "/sign-in", headers: noindexRobots },
-      { source: "/sign-in/:path*", headers: noindexRobots },
-      { source: "/sign-up", headers: noindexRobots },
-      { source: "/sign-up/:path*", headers: noindexRobots },
-      { source: "/api/:path*", headers: noindexRobots },
+      ...(process.env.VERCEL_ENV === "preview" ? ["/:path*"] : privatePaths)
+        .map((source) => ({ source, headers: noindexRobots })),
+      ...["checkout", "checkout_error", "checkout_id", "redirect_url", "__clerk_ticket", "__clerk_status", "welcome"].map(key => ({
+        source: "/:path*", has: [{ type: "query" as const, key }], headers: noindexRobots,
+      })),
     ];
   },
 };

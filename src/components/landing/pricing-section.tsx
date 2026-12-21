@@ -1,7 +1,7 @@
 "use client";
 
 import { useAuth } from "@clerk/nextjs";
-import { ClockDigits } from "./announcement-bar";
+
 import { Check, Gift, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
@@ -120,7 +120,7 @@ function PricingSectionInner({
             <span className="kicker">Pricing</span>
             <TitleTag id="pricing-heading">
               {headingLevel === "h1" ? (
-                "Write more. Hold nothing back."
+                "AI Humanizer Pricing"
               ) : (
                 <>
                   Pick your <em>writing plan</em>
@@ -129,7 +129,7 @@ function PricingSectionInner({
             </TitleTag>
             <p>
               {headingLevel === "h1"
-                ? "VantaWrite turns AI output into polished writing. Choose a plan that matches your volume and workflow."
+                ? "VantaWriter turns AI output into polished writing. Choose a plan that matches your volume and workflow."
                 : "Pay for the words you need. Each input word uses one credit."}
             </p>
           </div>
@@ -169,8 +169,7 @@ function PricingSectionInner({
             </p>
           </div>
           <div>
-            <small>Offer ends in</small>
-            <ClockDigits />
+            <small>Annual billing</small>
             <button
               onClick={() => {
                 setYearly(true);
@@ -291,7 +290,7 @@ function PricingSectionInner({
                   {!productKey ? (
                     <Button
                       href={plan.href}
-                      rel={plan.isFree ? "nofollow" : undefined}
+
                       className={cn(
                         "mt-4 w-full rounded-full py-2.5 text-xs font-bold",
                         featured

@@ -17,13 +17,13 @@ export function AuthLoading({
           className="mx-auto mb-4 text-primary motion-safe:animate-spin"
         />
       )}
-      <h1 className="text-xl font-semibold">
+      <p className="text-xl font-semibold">
         {failed
           ? "Couldn’t load " + form
           : signup
             ? "Create your account"
             : "Welcome back"}
-      </h1>
+      </p>
       <p role="status" className="mt-2 text-sm text-muted">
         {failed
           ? "Check your connection and try again."

@@ -2,7 +2,6 @@
 
 import { Show, UserButton } from "@clerk/nextjs";
 import { Coins } from "lucide-react";
-import { usePathname } from "next/navigation";
 import Link from "next/link";
 
 import { CreditNavBadge } from "@/components/credits/credit-nav-badge";
@@ -16,16 +15,15 @@ const signInClassName =
 const getStartedClassName =
   "inline-flex items-center gap-2 rounded-full shadow-md bg-primary px-5 py-2 text-sm font-semibold text-white hover:bg-primary-hover";
 export function DesktopAuthButtons() {
-  const signup = usePathname() === ROUTES.pricing ? "Sign Up" : "Get Started";
+  const signup = "Sign Up";
   if (!isClerkEnabled) {
     return (
       <>
-        <Link href={ROUTES.signIn} rel="nofollow" className={signInClassName}>
+        <Link href={ROUTES.signIn} className={signInClassName}>
           Sign In
         </Link>
         <Link
           href={ROUTES.signUp}
-          rel="nofollow"
           className={getStartedClassName}
         >
           {signup}
@@ -37,12 +35,11 @@ export function DesktopAuthButtons() {
   return (
     <>
       <Show when="signed-out">
-        <Link href={ROUTES.signIn} rel="nofollow" className={signInClassName}>
+        <Link href={ROUTES.signIn} className={signInClassName}>
           Sign In
         </Link>
         <Link
           href={ROUTES.signUp}
-          rel="nofollow"
           className={getStartedClassName}
         >
           {signup}
@@ -76,14 +73,13 @@ export function MobileAuthButtons() {
       <>
         <Button
           href={ROUTES.signIn}
-          rel="nofollow"
           variant="ghost"
           className="w-full"
         >
           Sign In
         </Button>
-        <Button href={ROUTES.signUp} rel="nofollow" className="w-full">
-          Get Started
+        <Button href={ROUTES.signUp} className="w-full">
+          Sign Up
         </Button>
       </>
     );
@@ -94,14 +90,13 @@ export function MobileAuthButtons() {
       <Show when="signed-out">
         <Button
           href={ROUTES.signIn}
-          rel="nofollow"
           variant="ghost"
           className="w-full"
         >
           Sign In
         </Button>
-        <Button href={ROUTES.signUp} rel="nofollow" className="w-full">
-          Get Started
+        <Button href={ROUTES.signUp} className="w-full">
+          Sign Up
         </Button>
       </Show>
       <Show when="signed-in">
