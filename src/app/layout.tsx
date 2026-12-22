@@ -86,8 +86,9 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: "/icon.png?v=vw1", type: "image/png", sizes: "512x512" },
-      { url: "/vantawrite.svg", type: "image/svg+xml", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+      // Serve from public so Next doesn't prepend a 16x16-only size declaration.
+      { url: "/favicon.ico", type: "image/x-icon", sizes: "16x16 32x32 48x48 64x64 128x128 256x256" },
     ],
     apple: [{ url: "/apple-icon.png?v=vw1", sizes: "180x180" }],
   },
