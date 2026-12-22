@@ -17,7 +17,7 @@ export type BillingProduct = {
   price: number;
 };
 
-export const POLAR_PRODUCTS = {
+const originalProducts = {
   basic_monthly: {
     key: "basic_monthly",
     productId: "04111bf1-c98e-4892-8469-70d148e9be75",
@@ -119,10 +119,35 @@ export const POLAR_PRODUCTS = {
   },
 } satisfies Record<string, BillingProduct>;
 
-export type BillingProductKey = keyof typeof POLAR_PRODUCTS;
+export type BillingProductKey = keyof typeof originalProducts;
+
+// Each Polar organization has its own IDs. Keep previously purchased plans
+// readable when switching the catalog used for new checkouts.
+function configuredProducts() {
+  const products: Record<BillingProductKey, BillingProduct> = { ...originalProducts };
+  const keys = Object.keys(products) as BillingProductKey[];
+  const ids = keys.map(key => process.env[`POLAR_PRODUCT_${key.toUpperCase()}`]?.trim());
+  if (!ids.some(Boolean)) return products;
+  if (ids.some(id => !id || !/^[\da-f]{8}-(?:[\da-f]{4}-){3}[\da-f]{12}$/i.test(id)) ||
+      new Set(ids).size !== keys.length) {
+    throw new Error("Configure a distinct Polar product UUID for every billing plan.");
+  }
+  for (const [index, key] of keys.entries()) {
+    const productId = ids[index]!;
+    if (keys.some(other => other !== key && originalProducts[other].productId === productId)) {
+      throw new Error("A Polar product ID cannot be reassigned to a different plan.");
+    }
+    products[key] = { ...products[key], productId };
+  }
+  return products;
+}
+
+export const POLAR_PRODUCTS = configuredProducts();
 
 export function getBillingProduct(key: string): BillingProduct | null {
-  return POLAR_PRODUCTS[key as BillingProductKey] ?? null;
+  return Object.prototype.hasOwnProperty.call(POLAR_PRODUCTS, key)
+    ? POLAR_PRODUCTS[key as BillingProductKey]
+    : null;
 }
 
 export function getBillingProductByProductId(
@@ -130,7 +155,7 @@ export function getBillingProductByProductId(
 ): BillingProduct | null {
   if (!productId) return null;
   return (
-    Object.values(POLAR_PRODUCTS).find(
+    [...Object.values(POLAR_PRODUCTS), ...Object.values(originalProducts)].find(
       (product) => product.productId === productId,
     ) ?? null
   );

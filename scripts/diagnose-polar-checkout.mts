@@ -61,8 +61,8 @@ function polarErrorInfo(error: unknown) {
   };
 }
 
-const BASIC_MONTHLY_ID = "04111bf1-c98e-4892-8469-70d148e9be75";
 const fileEnv = parseDotEnv(resolve(".env.local"));
+const BASIC_MONTHLY_ID = fileEnv.POLAR_PRODUCT_BASIC_MONTHLY?.trim() || "04111bf1-c98e-4892-8469-70d148e9be75";
 const accessToken = fileEnv.POLAR_ACCESS_TOKEN?.trim() ?? "";
 const configuredServer =
   fileEnv.POLAR_SERVER === "production" ? "production" : "sandbox";

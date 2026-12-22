@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { validateEvent, WebhookVerificationError } from "@polar-sh/sdk/webhooks";
+import { Webhook, WebhookVerificationError as StandardVerificationError } from "standardwebhooks";
 import { SDKValidationError } from "@polar-sh/sdk/models/errors/sdkvalidationerror.js";
 
 import { env } from "@/lib/env";
@@ -82,11 +83,21 @@ export async function POST(req: NextRequest) {
   let eventData: unknown;
 
   try {
-    const event = validateEvent(body, headerRecord, env.polar.webhookSecret);
+    // Polar SDK 0.47 encodes legacy plaintext keys. New whsec_ keys already
+    // contain encoded key material and use Standard Webhooks directly.
+    const secret = env.polar.webhookSecret;
+    let event;
+    if (secret.startsWith("whsec_")) {
+      new Webhook(secret).verify(body, headerRecord);
+      event = parseRawPolarEvent(body);
+      if (!event) return errorResponse("Invalid webhook payload.", "INVALID_WEBHOOK", 400);
+    } else {
+      event = validateEvent(body, headerRecord, secret);
+    }
     eventType = event.type;
     eventData = event.data;
   } catch (error) {
-    if (error instanceof WebhookVerificationError) {
+    if (error instanceof WebhookVerificationError || error instanceof StandardVerificationError) {
       logWebhook(400, {
         code: "INVALID_SIGNATURE",
         hasSignature,

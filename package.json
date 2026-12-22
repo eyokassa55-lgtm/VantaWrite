@@ -24,7 +24,7 @@
     "train:vertex": "tsx scripts/start-vertex-tuning.mts",
     "upload:training": "tsx scripts/upload-training-to-gcs.mts",
     "test:fireworks": "tsx --conditions=react-server scripts/test-fireworks.mts",
-    "test:polar": "tsx scripts/verify-polar.mts",
+    "test:polar": "tsx --conditions=react-server scripts/verify-polar.mts",
     "sync:clerk-users": "tsx --conditions=react-server scripts/sync-clerk-users.mts"
   },
   "dependencies": {
@@ -54,6 +54,7 @@
     "prisma": "^7.9.1",
     "react": "19.1.4",
     "react-dom": "19.1.4",
+    "standardwebhooks": "^1.0.0",
     "ws": "^8.18.3",
     "zod": "^4.1.12"
   },
