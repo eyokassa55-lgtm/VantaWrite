@@ -129,7 +129,7 @@ function PricingSectionInner({
             </TitleTag>
             <p>
               {headingLevel === "h1"
-                ? "VantaWriter turns AI output into polished writing. Choose a plan that matches your volume and workflow."
+                ? "VantaWrite turns AI output into polished writing. Choose a plan that matches your volume and workflow."
                 : "Pay for the words you need. Each input word uses one credit."}
             </p>
           </div>

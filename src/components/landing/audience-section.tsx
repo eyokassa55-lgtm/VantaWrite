@@ -114,7 +114,7 @@ export function AudienceSection() {
               Seven tools. <em>Side by side.</em>
             </h2>
             <p>
-              Illustrative data only. These fictional scores demonstrate how to read a comparison and do not measure VantaWriter performance.
+              Illustrative data only. These fictional scores demonstrate how to read a comparison and do not measure VantaWrite performance.
             </p>
           </div>
           <div

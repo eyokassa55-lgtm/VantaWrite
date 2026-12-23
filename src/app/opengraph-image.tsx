@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "VantaWriter — AI Humanizer";
+export const alt = "VantaWrite — AI Humanizer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -31,7 +31,7 @@ export default async function OpenGraphImage() {
             color: "#ffffff",
           }}
         >
-          VantaWriter
+          VantaWrite
         </div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>

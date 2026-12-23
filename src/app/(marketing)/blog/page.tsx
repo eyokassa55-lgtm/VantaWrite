@@ -8,7 +8,7 @@ export const metadata = pageMetadata(page.path, page.title, page.description);
 
 export default function Blog() {
   return (
-    <WritingPage page={{...page, title: "VantaWriter writing blog"}}>
+    <WritingPage page={{...page, title: "VantaWrite writing blog"}}>
       <p>Try these editing techniques on your next draft. Each guide starts with a sentence you might encounter at work and explains the choices behind a rewrite.</p>
       {articles.map(post => (
         <section key={post.slug}>

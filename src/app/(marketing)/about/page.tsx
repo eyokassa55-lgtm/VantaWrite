@@ -7,8 +7,8 @@ export const metadata = pageMetadata(page.path, page.title, page.description);
 
 export default function About() {
   return (
-    <WritingPage page={{...page, title: "About VantaWriter"}}>
-      <p>VantaWriter is an AI writing assistant for people who already have a draft. It helps you turn a wordy email, a rough report or an AI-generated outline into something you would actually say.</p>
+    <WritingPage page={{...page, title: "About VantaWrite"}}>
+      <p>VantaWrite (also written as Vanta Write) is an AI writing assistant for people who already have a draft. It helps you turn a wordy email, a rough report or an AI-generated outline into something you would actually say.</p>
       <h2>What happens to a draft?</h2>
       <p>Paste a paragraph or open a text file, choose a language and select a writing style. The editor shows the rewrite alongside your original. Open Changes to see which words moved, then edit the result before copying or downloading it.</p>
       <p>For example, “We would like to request that you confirm your attendance” can become “Please let us know if you can come.” In a formal invitation, you might keep “Please confirm your attendance.” The choice depends on the reader.</p>

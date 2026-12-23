@@ -38,7 +38,7 @@ export function CookieConsent() {
     >
       <Cookie size={17} />{" "}
       <p>
-        VantaWriter and Clerk use cookies for site features and sign-in. Polar
+        VantaWrite and Clerk use cookies for site features and sign-in. Polar
         uses cookies at checkout.{" "}
         <Link className="underline" href={ROUTES.privacy}>
           Privacy policy

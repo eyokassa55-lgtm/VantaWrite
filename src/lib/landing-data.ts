@@ -87,7 +87,7 @@ export const AUDIENCE_USE_CASES = [
   {
     title: "Students and researchers",
     description:
-      "Turn stiff AI outlines into clearer drafts you can edit, cite, and finish in your own voice. VantaWriter is a revision aid, not a way to submit work dishonestly.",
+      "Turn stiff AI outlines into clearer drafts you can edit, cite, and finish in your own voice. VantaWrite is a revision aid, not a way to submit work dishonestly.",
   },
   {
     title: "Creators and marketers",
@@ -131,7 +131,7 @@ export const TRUST_PANELS = [
   },
   {
     title: "Billing",
-    body: "Paid plans are billed by Polar, the merchant of record and reseller for VantaWriter checkout. Subscriptions renew automatically until cancelled. VantaWriter does not collect or store your card details.",
+    body: "Paid plans are billed by Polar, the merchant of record and reseller for VantaWrite checkout. Subscriptions renew automatically until cancelled. VantaWrite does not collect or store your card details.",
     href: ROUTES.refunds,
     linkLabel: "Refunds and cancellation",
   },
@@ -176,7 +176,7 @@ const SHARED_REWRITE = "Natural rewrite that keeps your meaning";
 export const PRICING_PLANS: PricingPlan[] = [
   {
     name: "Free",
-    description: "Try VantaWriter at no cost for light personal use.",
+    description: "Try VantaWrite at no cost for light personal use.",
     isFree: true,
     monthlyPrice: 0,
     yearlyPrice: 0,
@@ -280,9 +280,9 @@ export const CREDIT_TOPUPS = [
 
 export const FAQ_LANDING_ITEMS = [
   {
-    question: "Why is VantaWriter different from other writing tools?",
+    question: "What does VantaWrite do?",
     answer:
-      "VantaWriter focuses on revising drafts for clearer, more natural language while aiming to preserve your meaning. You paste text, run Humanize, review the result, and keep editing in your own voice. It is a revision aid—not a detector bypass or cheating service.",
+      "VantaWrite (also spelled Vanta Write) helps you revise AI drafts in your own voice. Paste a paragraph, choose a tone, and select Humanize. You can compare the two versions line by line before deciding which edits to keep.",
   },
   {
     question: "Is my content secure?",
@@ -311,19 +311,19 @@ export const FAQ_PAGE_SECTIONS: readonly FaqSection[] = [
     title: "Getting Started",
     items: [
       {
-        question: "What is VantaWriter?",
+        question: "What is VantaWrite?",
         answer:
-          "VantaWriter is an AI-powered text humanizer that rewrites drafts into clearer, more natural writing. Our humanizer helps you polish AI-assisted content while preserving the original meaning and intent—you review every result before you publish or submit.",
+          "VantaWrite, also spelled Vanta Write, is an AI text humanizer. Paste a draft, choose a tone, and compare the rewrite with your original before you save it.",
       },
       {
         question: "How does the humanizer work?",
         answer:
-          "Paste your draft into the editor and run Humanize. VantaWriter analyzes sentence structure, word choice, and flow, then rewrites the text for a more natural voice. Choose a style such as Academic, Professional, or Friendly, then compare the result with the original.",
+          "Paste your draft into the editor and run Humanize. VantaWrite analyzes sentence structure, word choice, and flow, then rewrites the text for a more natural voice. Choose a style such as Academic, Professional, or Friendly, then compare the result with the original.",
       },
       {
-        question: "Is VantaWriter free to use?",
+        question: "Is VantaWrite free to use?",
         answer:
-          "Yes. VantaWriter offers a free plan with 300 credits per month (300 words) and no credit card required. When you need more capacity, you can upgrade to Basic, Pro, or Ultra—or purchase a one-time credit top-up.",
+          "Yes. VantaWrite offers a free plan with 300 credits per month (300 words) and no credit card required. When you need more capacity, you can upgrade to Basic, Pro, or Ultra—or purchase a one-time credit top-up.",
       },
     ],
   },
@@ -353,7 +353,7 @@ export const FAQ_PAGE_SECTIONS: readonly FaqSection[] = [
       {
         question: "Will the humanized text maintain the original meaning?",
         answer:
-          "Yes. VantaWriter is designed to preserve your core message, facts, and intent while improving clarity and natural flow. You should always review the output—especially for citations, names, and numbers—before publishing or submitting.",
+          "Yes. VantaWrite is designed to preserve your core message, facts, and intent while improving clarity and natural flow. You should always review the output—especially for citations, names, and numbers—before publishing or submitting.",
       },
       {
         question: "What if I'm not happy with the humanized result?",
@@ -363,7 +363,7 @@ export const FAQ_PAGE_SECTIONS: readonly FaqSection[] = [
       {
         question: "What do users receive?",
         answer:
-          "A rewritten draft aimed at clearer, more natural language while keeping your meaning. Results vary with the input length and style. VantaWriter does not provide detector certificates, guaranteed scores from third-party tools, or promises about how other services will classify your text.",
+          "A rewritten draft aimed at clearer, more natural language while keeping your meaning. Results vary with the input length and style. VantaWrite does not provide detector certificates, guaranteed scores from third-party tools, or promises about how other services will classify your text.",
       },
     ],
   },

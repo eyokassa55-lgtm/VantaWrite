@@ -41,11 +41,11 @@ export function FaqPageContent() {
             Frequently Asked Questions
           </p>
           <h1 className="mt-4 text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
-            VantaWriter AI Humanizer FAQ
+            VantaWrite AI Humanizer FAQ
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
             Get answers about our AI humanizer, credits, billing, and how to get
-            the best results from VantaWriter.
+            the best results from VantaWrite.
           </p>
         </header>
 
@@ -111,7 +111,7 @@ export function FaqPageContent() {
 
         <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted">
           <strong className="font-semibold text-foreground">
-            VantaWriter supports honest writing.
+            VantaWrite supports honest writing.
           </strong>{" "}
           We expect writers to uphold academic and professional ethics while
           improving clarity.{" "}

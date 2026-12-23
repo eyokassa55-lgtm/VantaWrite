@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { getAbsoluteUrl, getAppUrl } from "@/lib/app-url";
-import { APP_DESCRIPTION, APP_LOGO_SRC, APP_NAME, SUPPORT_EMAIL } from "@/lib/constants";
+import { APP_ALTERNATE_NAME, APP_DESCRIPTION, APP_LOGO_SRC, APP_NAME, SUPPORT_EMAIL } from "@/lib/constants";
 import { FAQ_ITEMS } from "@/lib/landing-data";
 
 export const SEO_TITLE = `${APP_NAME} | AI Humanizer – Humanize AI Text Online`;
@@ -32,7 +32,7 @@ export const PAGE_SEO = {
   about: {
     path: "/about",
     title: "About Us",
-    description: "Learn how VantaWriter helps writers revise AI drafts, compare edits and decide which changes fit their voice.",
+    description: "Learn how VantaWrite helps writers revise AI drafts, compare edits and decide which changes fit their voice.",
   },
   blog: {
     path: "/blog",
@@ -43,42 +43,42 @@ export const PAGE_SEO = {
     path: "/pricing",
     title: "AI Humanizer Pricing and Plans",
     description:
-      "VantaWriter pricing: Free at 300 credits per month, then Basic, Pro, or Ultra subscriptions. Polar is the merchant of record for paid checkout. Cancel anytime through Polar.",
+      "VantaWrite pricing: Free at 300 credits per month, then Basic, Pro, or Ultra subscriptions. Polar is the merchant of record for paid checkout. Cancel anytime through Polar.",
   },
   contact: {
     path: "/contact",
     title: "Contact Us",
-    description: `Contact the VantaWriter team at ${SUPPORT_EMAIL} for support, billing questions, or partnership inquiries.`,
+    description: `Contact the VantaWrite team at ${SUPPORT_EMAIL} for support, billing questions, or partnership inquiries.`,
   },
   faq: {
     path: "/faq",
     title: "AI Humanizer FAQ",
     description:
-      "Answers about VantaWriter: how the AI humanizer works, credits and pricing, quality and results, privacy, and support.",
+      "Answers about VantaWrite: how the AI humanizer works, credits and pricing, quality and results, privacy, and support.",
   },
   privacy: {
     path: "/privacy-policy",
     title: "Privacy Policy",
     description:
-      "How VantaWriter collects, uses, and stores account and writing data, and the role of processors including Clerk, Neon, Polar, and AI providers.",
+      "How VantaWrite collects, uses, and stores account and writing data, and the role of processors including Clerk, Neon, Polar, and AI providers.",
   },
   terms: {
     path: "/terms",
     title: "Terms of Service",
     description:
-      "Terms for using VantaWriter, including accounts, credits, Polar checkout, automatic renewal, and acceptable use.",
+      "Terms for using VantaWrite, including accounts, credits, Polar checkout, automatic renewal, and acceptable use.",
   },
   refunds: {
     path: "/refunds",
     title: "Refunds and Cancellation",
     description:
-      "How VantaWriter subscriptions renew, how to cancel through Polar, and when refunds may be available.",
+      "How VantaWrite subscriptions renew, how to cancel through Polar, and when refunds may be available.",
   },
   acceptableUse: {
     path: "/responsible-use",
     title: "Responsible Use Policy",
     description:
-      "Rules for using VantaWriter. The product is a writing revision tool and must not be used to cheat or to circumvent other services.",
+      "Rules for using VantaWrite. The product is a writing revision tool and must not be used to cheat or to circumvent other services.",
   },
   signIn: {
     path: "/sign-in",
@@ -165,6 +165,7 @@ export function buildOrganizationAndWebsiteJsonLd() {
         "@type": "Organization",
         "@id": `${url}/#organization`,
         name: APP_NAME,
+        alternateName: APP_ALTERNATE_NAME,
         url,
         logo: {
           "@type": "ImageObject",
@@ -182,6 +183,7 @@ export function buildOrganizationAndWebsiteJsonLd() {
         "@type": "WebSite",
         "@id": `${url}/#website`,
         name: APP_NAME,
+        alternateName: APP_ALTERNATE_NAME,
         url,
         description: APP_DESCRIPTION,
         publisher: { "@id": `${url}/#organization` },
@@ -201,6 +203,7 @@ export function buildHomeJsonLd() {
         "@type": ["SoftwareApplication", "WebApplication"],
         "@id": `${url}/#app`,
         name: APP_NAME,
+        alternateName: APP_ALTERNATE_NAME,
         applicationCategory: "BusinessApplication",
         applicationSubCategory: "Writing",
         operatingSystem: "Web",

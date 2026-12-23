@@ -15,7 +15,7 @@ export function LandingFooter() {
   return (
     <footer className="foot">
       <aside>
-        <strong>VantaWriter supports responsible writing.</strong> Review your
+        <strong>VantaWrite supports responsible writing.</strong> Review your
         work and follow your school or workplace guidelines.{" "}
         <Link href={ROUTES.acceptableUse}>Responsible use →</Link>
       </aside>
@@ -27,7 +27,7 @@ export function LandingFooter() {
             voice.
           </p>
           <a href={"mailto:" + SUPPORT_EMAIL}>{SUPPORT_EMAIL}</a>
-          <small>© {new Date().getFullYear()} VantaWriter</small>
+          <small>© {new Date().getFullYear()} VantaWrite</small>
         </div>
         {Object.entries(groups).map(([title, links]) => (
           <div key={title}>

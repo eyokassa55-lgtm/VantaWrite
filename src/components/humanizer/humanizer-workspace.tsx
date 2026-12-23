@@ -475,7 +475,7 @@ function HumanizerWorkspaceInner({ isSignedIn }: { isSignedIn: boolean }) {
         : (outputEditorRef.current?.getText() ?? output);
     if (!text.trim()) return;
     const filename =
-      source === "output" ? "vantawriter-humanized.txt" : "vantawriter-draft.txt";
+      source === "output" ? "vantawrite-humanized.txt" : "vantawrite-draft.txt";
     const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");

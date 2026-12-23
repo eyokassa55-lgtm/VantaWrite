@@ -1,7 +1,8 @@
-export const APP_NAME = "VantaWriter";
+export const APP_NAME = "VantaWrite";
+export const APP_ALTERNATE_NAME = "Vanta Write";
 export const APP_LOGO_SRC = "/logo.png";
 export const APP_DESCRIPTION =
-  "Turn AI-generated text into natural, clear and human-sounding writing with VantaWriter. Improve readability, tone and flow while preserving your original meaning.";
+  `${APP_NAME} is an AI text humanizer. Choose a tone, compare edits side by side, and turn AI drafts into natural writing that keeps your meaning.`;
 
 export const SUPPORT_EMAIL = "support@vantawrite.com";
 

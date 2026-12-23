@@ -40,8 +40,7 @@ export function HeroSection() {
             </em>
           </h1>
           <p>
-            Paste your AI draft and choose a tone. VantaWriter makes the wording
-            more natural while keeping your meaning.
+            VantaWrite turns AI drafts into natural writing. Choose a tone, compare edits side by side, and keep the changes that sound like you.
           </p>
           <div className="hero-links">
             <Link className="primary-action" href="#humanizer">
