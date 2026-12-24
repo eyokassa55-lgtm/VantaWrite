@@ -4,7 +4,7 @@ import { getAbsoluteUrl, getAppUrl } from "@/lib/app-url";
 import { APP_ALTERNATE_NAME, APP_DESCRIPTION, APP_LOGO_SRC, APP_NAME, SUPPORT_EMAIL } from "@/lib/constants";
 import { FAQ_ITEMS } from "@/lib/landing-data";
 
-export const SEO_TITLE = `${APP_NAME} | AI Humanizer – Humanize AI Text Online`;
+export const SEO_TITLE = `${APP_NAME} – AI Text Humanizer and Draft Editor`;
 
 const indexableRobots = {
   index: true,
@@ -226,6 +226,7 @@ export function buildHomeJsonLd() {
         description: APP_DESCRIPTION,
         inLanguage: "en-US",
         isPartOf: { "@id": `${url}/#website` },
+        mainEntity: { "@id": `${url}/#app` },
         about: { "@id": `${url}/#app` },
         primaryImageOfPage: { "@type": "ImageObject", url: getAbsoluteUrl("/opengraph-image") },
       },

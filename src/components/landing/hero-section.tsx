@@ -3,6 +3,7 @@ import { ArrowRight, Globe, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { DETECTOR_MARKS } from "@/lib/detector-marks";
+import { APP_NAME } from "@/lib/constants";
 const tools = [0, 2, 3, 7, 1, 10, 8, 5].map((i) => DETECTOR_MARKS[i]);
 export function HeroSection() {
   return (
@@ -10,19 +11,18 @@ export function HeroSection() {
       <div className="spread">
         <div className="lead">
           <div className="labels">
-            <span className="kicker">AI Text Humanizer</span>
+            <span className="kicker">Draft editor</span>
             <span>
               <Globe size={14} />
               Free plan
             </span>
           </div>
           <h1>
-            Humanize AI text{" "}
+            {APP_NAME}{" "}
             <em>
-              without losing{" "}
-              <br />
+              AI text{" "}
               <span>
-                your voice.
+                humanizer
                 <svg
                   viewBox="0 0 440 12"
                   preserveAspectRatio="none"
@@ -40,7 +40,7 @@ export function HeroSection() {
             </em>
           </h1>
           <p>
-            VantaWrite turns AI drafts into natural writing. Choose a tone, compare edits side by side, and keep the changes that sound like you.
+            Humanize AI text without losing your voice. Choose a tone, compare your draft with the rewrite, and keep the changes that sound like you.
           </p>
           <div className="hero-links">
             <Link className="primary-action" href="#humanizer">
