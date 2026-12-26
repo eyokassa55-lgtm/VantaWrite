@@ -282,7 +282,7 @@ export const FAQ_LANDING_ITEMS = [
   {
     question: "What does VantaWrite do?",
     answer:
-      "VantaWrite (also spelled Vanta Write) helps you revise AI drafts in your own voice. Paste a paragraph, choose a tone, and select Humanize. You can compare the two versions line by line before deciding which edits to keep.",
+      "VantaWrite suggests clearer phrasing for an existing draft. For example, it can shorten “We would like to request your feedback” to “Please share your feedback.” Open Changes to see what was removed and edit the result before copying it.",
   },
   {
     question: "Is my content secure?",
@@ -313,7 +313,7 @@ export const FAQ_PAGE_SECTIONS: readonly FaqSection[] = [
       {
         question: "What is VantaWrite?",
         answer:
-          "VantaWrite, also spelled Vanta Write, is an AI text humanizer. Paste a draft, choose a tone, and compare the rewrite with your original before you save it.",
+          "VantaWrite is an AI text humanizer. Paste a draft, choose a tone, and compare the rewrite with your original before you save it.",
       },
       {
         question: "How does the humanizer work?",

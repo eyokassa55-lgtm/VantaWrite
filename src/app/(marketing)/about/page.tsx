@@ -8,8 +8,7 @@ export const metadata = pageMetadata(page.path, page.title, page.description);
 export default function About() {
   return (
     <WritingPage page={{...page, title: "About VantaWrite"}}>
-      <p>VantaWrite (also written as Vanta Write) is an AI text humanizer and draft editor. It helps you turn a wordy email, a rough report or an AI-generated outline into something you would actually say.</p>
-      <p>The official site is <Link href="/">www.vantawrite.com</Link>. You can <Link href="/#humanizer">open the VantaWrite editor</Link> directly on the homepage.</p>
+      <p>We built <Link href="/">VantaWrite</Link> for writers who want to decide what changes in a rewrite. The editor puts your original draft beside the suggested wording so you can check the tone, facts and details before sharing it.</p>
       <h2>What happens to a draft?</h2>
       <p>Paste a paragraph or open a text file, choose a language and select a writing style. The editor shows the rewrite alongside your original. Open Changes to see which words moved, then edit the result before copying or downloading it.</p>
       <p>For example, “We would like to request that you confirm your attendance” can become “Please let us know if you can come.” In a formal invitation, you might keep “Please confirm your attendance.” The choice depends on the reader.</p>

@@ -41,11 +41,11 @@ export function FaqPageContent() {
             Frequently Asked Questions
           </p>
           <h1 className="mt-4 text-3xl font-bold tracking-[-0.03em] text-foreground sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
-            VantaWrite AI Humanizer FAQ
+            VantaWrite FAQ
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            Get answers about our AI humanizer, credits, billing, and how to get
-            the best results from VantaWrite.
+            Learn how to use the <Link className="text-primary underline" href={ROUTES.home}>VantaWrite AI humanizer</Link>,
+            manage credits and change your plan.
           </p>
         </header>
 

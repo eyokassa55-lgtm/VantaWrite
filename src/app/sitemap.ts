@@ -6,11 +6,11 @@ import { PUBLIC_PAGES, ROUTES } from "@/lib/constants";
 
 // Only update these dates when the corresponding page content changes.
 const contentUpdated: Partial<Record<(typeof PUBLIC_PAGES)[number]["href"], string>> = {
-  [ROUTES.home]: "2026-12-24",
-  [ROUTES.about]: "2026-12-24",
-  [ROUTES.pricing]: "2026-12-23",
+  [ROUTES.home]: "2026-12-25",
+  [ROUTES.about]: "2026-12-25",
+  [ROUTES.pricing]: "2026-12-25",
   [ROUTES.signUp]: "2026-12-23",
-  [ROUTES.faq]: "2026-12-23",
+  [ROUTES.faq]: "2026-12-25",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {

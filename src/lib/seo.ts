@@ -41,9 +41,9 @@ export const PAGE_SEO = {
   },
   pricing: {
     path: "/pricing",
-    title: "AI Humanizer Pricing and Plans",
+    title: "Pricing",
     description:
-      "VantaWrite pricing: Free at 300 credits per month, then Basic, Pro, or Ultra subscriptions. Polar is the merchant of record for paid checkout. Cancel anytime through Polar.",
+      "Compare VantaWrite Free, Basic, Pro and Ultra plans. Start with 300 free credits per month or choose monthly or annual billing for more words.",
   },
   contact: {
     path: "/contact",
@@ -52,9 +52,9 @@ export const PAGE_SEO = {
   },
   faq: {
     path: "/faq",
-    title: "AI Humanizer FAQ",
+    title: "FAQ",
     description:
-      "Answers about VantaWrite: how the AI humanizer works, credits and pricing, quality and results, privacy, and support.",
+      "Learn how to use VantaWrite, compare edits, manage credits and subscriptions, and get help with your account.",
   },
   privacy: {
     path: "/privacy-policy",

@@ -1,6 +1,8 @@
 "use client";
 
 import { useAuth } from "@clerk/nextjs";
+import Link from "next/link";
+import { ROUTES } from "@/lib/constants";
 
 import { Check, Gift, ArrowRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
@@ -120,7 +122,7 @@ function PricingSectionInner({
             <span className="kicker">Pricing</span>
             <TitleTag id="pricing-heading">
               {headingLevel === "h1" ? (
-                "AI Humanizer Pricing"
+                "Plans and pricing"
               ) : (
                 <>
                   Pick your <em>writing plan</em>
@@ -128,9 +130,16 @@ function PricingSectionInner({
               )}
             </TitleTag>
             <p>
-              {headingLevel === "h1"
-                ? "VantaWrite turns AI output into polished writing. Choose a plan that matches your volume and workflow."
-                : "Pay for the words you need. Each input word uses one credit."}
+              {isSignedIn ? (
+                <Link className="text-primary underline underline-offset-4" href={ROUTES.humanizer}>
+                  Open the editor
+                </Link>
+              ) : (
+                <Link className="text-primary underline underline-offset-4" href={ROUTES.signUp}>
+                  Sign up free
+                </Link>
+              )}{" "}
+              {isSignedIn ? "to revise a draft." : "for 300 credits each month."} Each input word uses one credit.
             </p>
           </div>
           {headingLevel === "h1" && (
@@ -415,6 +424,13 @@ function PricingSectionInner({
             ))}
           </div>
         </div>
+        {headingLevel === "h1" && (
+          <nav aria-label="Plan help" className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-medium text-primary underline underline-offset-4">
+            <Link href={ROUTES.faq}>Credits and billing FAQ</Link>
+            <Link href={ROUTES.refunds}>Refunds and cancellation</Link>
+            <Link href={ROUTES.contact}>Contact support</Link>
+          </nav>
+        )}
       </Container>
     </section>
   );

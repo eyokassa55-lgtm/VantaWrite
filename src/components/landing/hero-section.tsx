@@ -3,7 +3,7 @@ import { ArrowRight, Globe, ChevronRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { DETECTOR_MARKS } from "@/lib/detector-marks";
-import { APP_NAME } from "@/lib/constants";
+import { APP_ALTERNATE_NAME, APP_NAME } from "@/lib/constants";
 const tools = [0, 2, 3, 7, 1, 10, 8, 5].map((i) => DETECTOR_MARKS[i]);
 export function HeroSection() {
   return (
@@ -40,7 +40,8 @@ export function HeroSection() {
             </em>
           </h1>
           <p>
-            Humanize AI text without losing your voice. Choose a tone, compare your draft with the rewrite, and keep the changes that sound like you.
+            {APP_NAME} (also written as {APP_ALTERNATE_NAME}) helps you rewrite AI drafts
+            in your own voice. Choose a tone and compare each edit with your original.
           </p>
           <div className="hero-links">
             <Link className="primary-action" href="#humanizer">
