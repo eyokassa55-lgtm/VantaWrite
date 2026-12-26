@@ -6,7 +6,8 @@ import { PUBLIC_PAGES, ROUTES } from "@/lib/constants";
 
 // Only update these dates when the corresponding page content changes.
 const contentUpdated: Partial<Record<(typeof PUBLIC_PAGES)[number]["href"], string>> = {
-  [ROUTES.home]: "2026-12-25",
+  [ROUTES.home]: "2026-12-26",
+  [ROUTES.editor]: "2026-12-26",
   [ROUTES.about]: "2026-12-25",
   [ROUTES.pricing]: "2026-12-25",
   [ROUTES.signUp]: "2026-12-23",

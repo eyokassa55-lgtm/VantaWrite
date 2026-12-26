@@ -4,10 +4,11 @@ import { PUBLIC_PAGES, ROUTES, SUPPORT_EMAIL } from "@/lib/constants";
 export function LandingFooter() {
   const groups = {
     Product: [
-      { label: "AI Humanizer", href: ROUTES.humanizer },
+      { label: "AI Text Editor", href: ROUTES.editor },
       { label: "Pricing", href: ROUTES.pricing },
-      { label: "Sign in", href: ROUTES.signIn },
       { label: "Sign Up", href: ROUTES.signUp },
+      { label: "How to Humanize AI Text", href: "/blog/how-to-humanize-ai-text" },
+      { label: "Sign In", href: ROUTES.signIn },
     ],
     Help: PUBLIC_PAGES.filter(link => link.group === "help"),
     Policies: PUBLIC_PAGES.filter(link => link.group === "policies"),

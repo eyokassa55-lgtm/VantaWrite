@@ -1,7 +1,7 @@
 import { ROUTES, SUPPORT_EMAIL } from "@/lib/constants";
 
 export const NAV_LINKS = [
-  { label: "AI Humanizer", href: ROUTES.humanizer },
+  { label: "AI Text Editor", href: ROUTES.editor },
   { label: "Pricing", href: ROUTES.pricing },
   { label: "FAQ", href: ROUTES.faq },
   { label: "Blog", href: ROUTES.blog },

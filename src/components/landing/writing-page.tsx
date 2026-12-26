@@ -27,7 +27,7 @@ export function WritingPage({ page, children, article = false }: {
           <h1 className="text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl">{page.title}</h1>
           {children}
         </article>
-        <Link href="/#humanizer" className="primary-action mt-10">Open the AI humanizer</Link>
+        <Link href="/editor" className="primary-action mt-10">Open the AI text editor</Link>
       </main>
       <LandingFooter />
     </>

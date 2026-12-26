@@ -8,6 +8,7 @@ export const SUPPORT_EMAIL = "support@vantawrite.com";
 
 export const ROUTES = {
   home: "/",
+  editor: "/editor",
   humanizer: "/#humanizer",
   signUpWelcome: "/?welcome=1",
   about: "/about",
@@ -27,6 +28,7 @@ export const ROUTES = {
 /** All public sitemap pages — keep these linked from header/footer. */
 export const PUBLIC_PAGES = [
   { label: "Home", href: ROUTES.home, group: "product" },
+  { label: "AI Text Editor", href: ROUTES.editor, group: "product" },
   { label: "Pricing", href: ROUTES.pricing, group: "product" },
   { label: "FAQ", href: ROUTES.faq, group: "help" },
   { label: "Contact Us", href: ROUTES.contact, group: "help" },

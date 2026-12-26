@@ -29,6 +29,11 @@ export const PAGE_SEO = {
     title: SEO_TITLE,
     description: APP_DESCRIPTION,
   },
+  editor: {
+    path: "/editor",
+    title: "AI Text Editor",
+    description: "Open the VantaWrite editor to rewrite a draft, compare wording side by side, and edit the result before copying or downloading it.",
+  },
   about: {
     path: "/about",
     title: "About Us",
@@ -170,6 +175,8 @@ export function buildOrganizationAndWebsiteJsonLd() {
         logo: {
           "@type": "ImageObject",
           url: getAbsoluteUrl(APP_LOGO_SRC),
+          width: 512,
+          height: 512,
         },
         email: SUPPORT_EMAIL,
         description: APP_DESCRIPTION,
